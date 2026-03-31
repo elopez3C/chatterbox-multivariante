@@ -159,6 +159,17 @@ export default function App() {
       </div>
 
       {/* FLOATING BARS */}
+      <div className="floating-bar float-a" id="float-a" data-variant="a">
+        <button className="fb-btn" id="fb-btn-a">
+          <svg viewBox="0 0 16 16" className="fb-ico-pause"><rect x="3" y="2" width="3.5" height="12" rx="1" fill="white"/><rect x="9.5" y="2" width="3.5" height="12" rx="1" fill="white"/></svg>
+          <svg viewBox="0 0 16 16" className="fb-ico-play" style={{display:'none'}}><polygon points="5,2 14,8 5,14" fill="white"/></svg>
+        </button>
+        <span className="fb-time" id="ft-a">1:23</span>
+        <div className="fb-track"><div className="fb-fill" id="ff-a"></div></div>
+        <span className="fb-total">4:31</span>
+        <button className="fb-close" id="fc-a">Cerrar</button>
+      </div>
+
       <div className="floating-bar float-b" id="float-b" data-variant="b">
         <button className="fb-btn" id="fb-btn-b">
           <svg viewBox="0 0 16 16" className="fb-ico-pause"><rect x="3" y="2" width="3.5" height="12" rx="1" fill="white"/><rect x="9.5" y="2" width="3.5" height="12" rx="1" fill="white"/></svg>
@@ -307,7 +318,7 @@ function initPrototype() {
   ;['a','b','c','d'].forEach(v => {
     document.getElementById('player-' + v)?.addEventListener('click', () => togglePlay(v))
   })
-  ;['b','c','d'].forEach(v => {
+  ;['a','b','c','d'].forEach(v => {
     document.getElementById('fb-btn-' + v)?.addEventListener('click', (e) => { e.stopPropagation(); togglePlay(v) })
     document.getElementById('fc-' + v)?.addEventListener('click', (e) => { e.stopPropagation(); closeFloat(v) })
   })
@@ -348,7 +359,6 @@ function initPrototype() {
   }
 
   function showFloat(v) {
-    if (v === 'a') return
     const bar = document.getElementById('float-' + v)
     bar.classList.add('visible')
     gsap.to(bar, { bottom: 24, opacity: 1, duration: 0.4, ease: 'back.out(1.4)' })
@@ -362,7 +372,7 @@ function initPrototype() {
 
   window.addEventListener('scroll', () => {
     const v = currentVariant
-    if (!state[v].playing || state[v].closed || v === 'a') return
+    if (!state[v].playing || state[v].closed) return
     const slot = document.getElementById('slot-' + v)
     const rect = slot.getBoundingClientRect()
     const off = rect.bottom < 80
@@ -466,9 +476,9 @@ body {
 .player-b .play-btn svg { fill: #1a1a1a; width: 12px; height: 12px; }
 .player-b .player-info { flex: 1; display: flex; align-items: baseline; gap: 8px; }
 .player-b .player-label { font-size: 14px; font-weight: 700; color: #fff; }
-.player-b .player-sep { font-size: 14px; font-weight: 700; color: #bfc7ce; }
-.player-b .player-duration { font-size: 14px; font-weight: 700; color: #bfc7ce; }
-.player-b .ai-badge { font-size: 12px; font-weight: 700; color: #bfc7ce; white-space: nowrap; }
+.player-b .player-sep { font-size: 14px; font-weight: 700; color: #a3a3a3; }
+.player-b .player-duration { font-size: 14px; font-weight: 700; color: #a3a3a3; }
+.player-b .ai-badge { font-size: 12px; font-weight: 400; color: #a3a3a3; white-space: nowrap; }
 .progress-row-b { display: none; align-items: center; gap: 12px; flex: 1; }
 .player-b.playing .player-info { display: none; }
 .player-b.playing .ai-badge-default { display: none; }
@@ -476,9 +486,10 @@ body {
 .player-b.playing .play-btn { background: #2a2a2a; border: 1px solid rgba(255,255,255,0.2); }
 .player-b.playing .play-btn svg { fill: #fff; }
 .player-b .ptime { color: #fff; font-size: 12px; font-weight: 700; }
-.player-b .ptrack { background: #404f54; height: 4px; border-radius: 2px; }
+.player-b .ptime + .ptrack + .ptime { color: #a3a3a3; font-size: 11px; }
+.player-b .ptrack { background: #484f54; height: 4px; border-radius: 2px; }
 .player-b .pfill { background: #fff; }
-.player-b .speed { color: #fff; border-color: #fff; font-size: 11px; font-weight: 600; padding: 0 4px; width: 29px; text-align: center; line-height: 20px; }
+.player-b .speed { color: #fff; border: 0.5px solid #fff; font-size: 11px; font-weight: 600; padding: 0 4px; width: 29px; text-align: center; line-height: 20px; border-radius: 40px; }
 
 /* VARIANTE C */
 .player-c { background: #fff; padding: 0; cursor: pointer; }
@@ -531,6 +542,17 @@ body {
 .floating-bar .fb-fill { position: absolute; left: 0; top: 0; height: 100%; border-radius: 2px; width: 0%; }
 .floating-bar .fb-total { font-size: 12px; font-variant-numeric: tabular-nums; }
 .floating-bar .fb-close { font-size: 12px; font-weight: 500; cursor: pointer; border: none; background: transparent; padding: 4px 0; }
+
+.float-a { background: #fff; border: 1px solid #e5e5e5; }
+.float-a .fb-btn { background: #1a1a1a; transition: opacity 0.15s; }
+.float-a .fb-btn:hover { opacity: 0.75; }
+.float-a .fb-btn svg { fill: #fff; }
+.float-a .fb-time { color: #666; }
+.float-a .fb-track { background: #e5e5e5; }
+.float-a .fb-fill { background: #1a1a1a; }
+.float-a .fb-total { color: #999; }
+.float-a .fb-close { color: #666; transition: color 0.15s; }
+.float-a .fb-close:hover { color: #1a1a1a; }
 
 .float-b { background: #1a1a1a; }
 .float-b .fb-btn { background: rgba(255,255,255,0.15); transition: background 0.15s; }
